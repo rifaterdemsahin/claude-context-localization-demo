@@ -1,0 +1,29 @@
+{
+  "name": "claude-context-localization-demo",
+  "version": "1.0.0",
+  "description": "Architectural demo: path-specific rules (.claude/rules/api/) vs root CLAUDE.md bloat — proving context-window efficiency for Claude Code.",
+  "type": "module",
+  "main": "demo.js",
+  "bin": {
+    "demo": "demo.js"
+  },
+  "scripts": {
+    "start": "node demo.js",
+    "naive": "node demo.js --naive",
+    "resilient": "node demo.js --resilient",
+    "demo": "node demo.js"
+  },
+  "keywords": [
+    "claude-code",
+    "context-engineering",
+    "path-rules",
+    "token-efficiency",
+    "architecture",
+    "demo"
+  ],
+  "author": "rifaterdemsahin",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#0d1526"/></linearGradient>
+    <linearGradient id="barN" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f1d1d"/><stop offset="1" stop-color="#f87171"/></linearGradient>
+    <linearGradient id="barR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#065f46"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+    <style>.cls{fill:#e5e7eb}.mut{fill:#94a3b8}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}</style>
+  </defs>
+  <rect width="1080" height="620" fill="url(#bg4)"/>
+  <text x="40" y="44" font-size="20" font-weight="700" class="cls">🚀 Step 4 · System Summary &amp; Deployment</text>
+  <text x="40" y="68" font-size="13" class="mut">The full pipeline: local verify → git push → GitHub Actions → Pages → auto-open</text>
+
+  <!-- deployment pipeline -->
+  <g font-size="12">
+    <rect x="40" y="100" width="150" height="56" rx="10" fill="#161e33" stroke="#334155"/><text x="115" y="124" text-anchor="middle" class="cls" font-weight="700">node demo.js</text><text x="115" y="142" text-anchor="middle" class="mut">local verify ✓</text>
+    <line x1="190" y1="128" x2="220" y2="128" stroke="#64748b" stroke-width="2" marker-end="url(#m4)"/>
+    <rect x="220" y="100" width="150" height="56" rx="10" fill="#161e33" stroke="#334155"/><text x="295" y="124" text-anchor="middle" class="cls" font-weight="700">git commit</text><text x="295" y="142" text-anchor="middle" class="mut">feat: …</text>
+    <line x1="370" y1="128" x2="400" y2="128" stroke="#64748b" stroke-width="2" marker-end="url(#m4)"/>
+    <rect x="400" y="100" width="150" height="56" rx="10" fill="#161e33" stroke="#334155"/><text x="475" y="124" text-anchor="middle" class="cls" font-weight="700">gh repo create</text><text x="475" y="142" text-anchor="middle" class="mut">--push</text>
+    <line x1="550" y1="128" x2="580" y2="128" stroke="#64748b" stroke-width="2" marker-end="url(#m4)"/>
+    <rect x="580" y="100" width="190" height="56" rx="10" fill="#0a1a16" stroke="#34d399"/><text x="675" y="124" text-anchor="middle" fill="#86efac" font-weight="700">GitHub Actions</text><text x="675" y="142" text-anchor="middle" class="mut">static.yml → Pages</text>
+    <line x1="770" y1="128" x2="800" y2="128" stroke="#64748b" stroke-width="2" marker-end="url(#m4)"/>
+    <rect x="800" y="100" width="240" height="56" rx="10" fill="#06281f" stroke="#34d399"/><text x="920" y="124" text-anchor="middle" fill="#34d399" font-weight="700">🌐 Live site auto-opened</text><text x="920" y="142" text-anchor="middle" class="mut mono">.github.io/…/</text>
+    <defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  </g>
+
+  <!-- token bars -->
+  <text x="40" y="200" font-size="14" font-weight="700" fill="#fbbf24">💰 Input Token Stats — the headline result</text>
+  <g>
+    <text x="40" y="236" font-size="12" fill="#f87171">❌ Naive · root CLAUDE.md</text>
+    <rect x="40" y="246" width="1000" height="34" rx="6" fill="#1a1018"/>
+    <rect x="44" y="250" width="664" height="26" rx="4" fill="url(#barN)"/>
+    <text x="720" y="268" font-size="13" class="cls mono">65,040 tok · 43,200 wasted (66.4%)</text>
+  </g>
+  <g>
+    <text x="40" y="306" font-size="12" fill="#34d399">✅ Resilient · .claude/rules/api/</text>
+    <rect x="40" y="316" width="1000" height="34" rx="6" fill="#0a1a16"/>
+    <rect x="44" y="320" width="223" height="26" rx="4" fill="url(#barR)"/>
+    <text x="280" y="338" font-size="13" class="cls mono">21,840 tok · 0 wasted · efficiency 100%</text>
+  </g>
+  <rect x="40" y="366" width="1000" height="44" rx="8" fill="#06281f" stroke="#34d399"/>
+  <text x="540" y="394" text-anchor="middle" font-size="16" fill="#34d399" font-weight="700">🎯 SAVED: 43,200 tokens · $0.1296 · 19,440 ms per session  (▼ 66.4%)</text>
+
+  <!-- takeaways -->
+  <g>
+    <rect x="40" y="432" width="490" height="160" rx="12" fill="#161e33" stroke="#334155"/>
+    <text x="58" y="458" font-size="14" font-weight="700" fill="#22d3ee">🎓 Architectural takeaways</text>
+    <g font-size="12" class="cls">
+      <text x="58" y="484">✅ Localize heavy context via path-specific rules</text>
+      <text x="58" y="506">✅ Keep root CLAUDE.md lean &amp; globally relevant</text>
+      <text x="58" y="528">✅ Treat the context window as a budget, not a dump</text>
+      <text x="58" y="550">✅ Resolve context by working path, not globally</text>
+      <text x="58" y="572" fill="#fbbf24">→ pay only for context that earns its tokens</text>
+    </g>
+    <rect x="550" y="432" width="490" height="160" rx="12" fill="#0a1a16" stroke="#34d399"/>
+    <text x="568" y="458" font-size="14" font-weight="700" fill="#34d399">📦 Deliverables shipped</text>
+    <g font-size="12" class="cls">
+      <text x="568" y="484">📁 ESM zero-dep backend + CLI benchmark</text>
+      <text x="568" y="506">🖥️ Pico.css + htmx simulator, dark glass</text>
+      <text x="568" y="528">🖼️ 7 SVG diagrams + modal lightbox</text>
+      <text x="568" y="550">🔊 MP3 narrator with auto-follow scroll</text>
+      <text x="568" y="572" class="mut">🤖 Built by Auto-Detect (Executing AI Assistant Model)</text>
+    </g>
+  </g>
+
+  <text x="540" y="610" text-anchor="middle" font-size="12" class="mut">From an abstract exam answer to a runnable, quantified, deployable proof.</text>
+</svg>

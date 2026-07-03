@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#0d1526"/></linearGradient>
+    <style>.cls{fill:#e5e7eb}.mut{fill:#94a3b8}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}</style>
+  </defs>
+  <rect width="1080" height="620" fill="url(#bg2)"/>
+  <text x="40" y="44" font-size="20" font-weight="700" class="cls">📊 Step 2 · CLI Benchmark Engine</text>
+  <text x="40" y="68" font-size="13" class="mut">HOW naive vs resilient run side-by-side over the same 12-task workload</text>
+
+  <!-- pipeline -->
+  <g font-size="12">
+    <rect x="40" y="100" width="170" height="60" rx="10" fill="#161e33" stroke="#334155"/>
+    <text x="125" y="124" text-anchor="middle" class="cls" font-weight="700">buildWorkload()</text>
+    <text x="125" y="144" text-anchor="middle" class="mut">12 mixed tasks</text>
+    <line x1="210" y1="130" x2="250" y2="130" stroke="#64748b" stroke-width="2" marker-end="url(#m2)"/>
+
+    <rect x="250" y="100" width="200" height="60" rx="10" fill="#2a1620" stroke="#f87171"/>
+    <text x="350" y="124" text-anchor="middle" fill="#fca5a5" font-weight="700">RootContextAgent</text>
+    <text x="350" y="144" text-anchor="middle" class="mut mono">--naive</text>
+    <line x1="450" y1="130" x2="490" y2="130" stroke="#64748b" stroke-width="2" marker-end="url(#m2)"/>
+
+    <rect x="250" y="180" width="200" height="60" rx="10" fill="#0a1a16" stroke="#34d399"/>
+    <text x="350" y="204" text-anchor="middle" fill="#86efac" font-weight="700">PathRulesAgent</text>
+    <text x="350" y="224" text-anchor="middle" class="mut mono">--resilient</text>
+    <line x1="450" y1="210" x2="490" y2="210" stroke="#64748b" stroke-width="2" marker-end="url(#m2)"/>
+
+    <rect x="490" y="100" width="170" height="140" rx="10" fill="#161e33" stroke="#fbbf24"/>
+    <text x="575" y="124" text-anchor="middle" fill="#fbbf24" font-weight="700">Coordinator</text>
+    <text x="575" y="146" text-anchor="middle" class="mut mono">run(task)</text>
+    <text x="575" y="164" text-anchor="middle" class="mut mono">aggregate()</text>
+    <text x="575" y="182" text-anchor="middle" class="mut mono">summarize()</text>
+    <text x="575" y="206" text-anchor="middle" class="mut">same interface,</text>
+    <text x="575" y="222" text-anchor="middle" class="mut">both interchangeable</text>
+    <line x1="660" y1="170" x2="700" y2="170" stroke="#64748b" stroke-width="2" marker-end="url(#m2)"/>
+    <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+
+    <rect x="700" y="100" width="340" height="140" rx="10" fill="#0d1526" stroke="#22d3ee"/>
+    <text x="716" y="124" font-size="13" font-weight="700" fill="#22d3ee">ASCII comparison + Token Stats</text>
+    <g font-size="11" class="mono">
+      <text x="716" y="148" fill="#f87171">│ 65,040 │ 43,200 wasted │ 33.6% │</text>
+      <text x="716" y="168" fill="#34d399">│ 21,840 │      0 wasted │  100% │</text>
+      <text x="716" y="194" fill="#fbbf24">▼ 66.4% tokens · ▼ 66.4% cost</text>
+      <text x="716" y="214" class="mut">$0.1951 → $0.0655 / session</text>
+    </g>
+  </g>
+
+  <!-- verdict -->
+  <rect x="40" y="280" width="1000" height="300" rx="14" fill="#0a1a16" stroke="#34d399"/>
+  <text x="58" y="308" font-size="15" font-weight="700" fill="#34d399">🏁 Verified benchmark output (node demo.js)</text>
+  <g font-size="13">
+    <text x="58" y="338" class="cls">Metric</text>
+    <text x="360" y="338" text-anchor="middle" fill="#f87171" font-weight="700">❌ Naive</text>
+    <text x="600" y="338" text-anchor="middle" fill="#34d399" font-weight="700">✅ Resilient</text>
+    <text x="860" y="338" text-anchor="middle" fill="#fbbf24" font-weight="700">Δ</text>
+    <line x1="58" y1="348" x2="1020" y2="348" stroke="#334155"/>
+    <text x="58" y="372" class="mut">Total input tokens</text><text x="360" y="372" text-anchor="middle" class="cls mono">65,040</text><text x="600" y="372" text-anchor="middle" class="cls mono">21,840</text><text x="860" y="372" text-anchor="middle" fill="#34d399" class="mono">▼ 66.4%</text>
+    <text x="58" y="396" class="mut">Wasted tokens</text><text x="360" y="396" text-anchor="middle" class="cls mono">43,200</text><text x="600" y="396" text-anchor="middle" class="cls mono">0</text><text x="860" y="396" text-anchor="middle" fill="#34d399" class="mono">▼ 100%</text>
+    <text x="58" y="420" class="mut">Context efficiency</text><text x="360" y="420" text-anchor="middle" class="cls mono">33.6%</text><text x="600" y="420" text-anchor="middle" class="cls mono">100%</text><text x="860" y="420" text-anchor="middle" fill="#34d399" class="mono">▲ ~3×</text>
+    <text x="58" y="444" class="mut">Exemplar-waste events</text><text x="360" y="444" text-anchor="middle" class="cls mono">9</text><text x="600" y="444" text-anchor="middle" class="cls mono">0</text><text x="860" y="444" text-anchor="middle" fill="#34d399" class="mono">9 → 0</text>
+    <text x="58" y="468" class="mut">Cost / session</text><text x="360" y="468" text-anchor="middle" class="cls mono">$0.1951</text><text x="600" y="468" text-anchor="middle" class="cls mono">$0.0655</text><text x="860" y="468" text-anchor="middle" fill="#34d399" class="mono">▼ 66.4%</text>
+    <text x="58" y="492" class="mut">Latency (sim)</text><text x="360" y="492" text-anchor="middle" class="cls mono">29,268 ms</text><text x="600" y="492" text-anchor="middle" class="cls mono">9,828 ms</text><text x="860" y="492" text-anchor="middle" fill="#34d399" class="mono">▼ 66.4%</text>
+  </g>
+  <text x="540" y="540" text-anchor="middle" font-size="13" fill="#fbbf24">🔑 Same workload · same correctness · the resilient strategy simply refuses to pay for irrelevant context.</text>
+  <text x="540" y="562" text-anchor="middle" font-size="12" class="mut">Run it yourself:  node demo.js   ·   node demo.js --naive   ·   node demo.js --resilient</text>
+</svg>

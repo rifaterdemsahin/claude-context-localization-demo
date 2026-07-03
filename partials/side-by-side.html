@@ -1,0 +1,57 @@
+<!-- htmx partial: SIDE-BY-SIDE comparison (injected into #sim-stage) -->
+<div class="sbs-wrap">
+  <div class="sbs-grid">
+    <article class="strategy-block mini naive">
+      <h3 class="strategy-title">❌ Naive · root <code>CLAUDE.md</code></h3>
+      <div class="mini-stat"><span>💰 Input tokens</span><b class="red">65,040</b></div>
+      <div class="mini-stat"><span>🎯 Efficiency</span><b class="amber">33.6%</b></div>
+      <div class="mini-stat"><span>🗑️ Waste events</span><b class="red">9</b></div>
+      <div class="mini-stat"><span>💸 Cost</span><b class="red">$0.1951</b></div>
+      <div class="mini-stat"><span>⚡ Latency</span><b class="red">29,268 ms</b></div>
+    </article>
+    <div class="sbs-vs">⚡ vs ⚡</div>
+    <article class="strategy-block mini resilient">
+      <h3 class="strategy-title">✅ Resilient · <code>.claude/rules/api/</code></h3>
+      <div class="mini-stat"><span>💰 Input tokens</span><b class="green">21,840</b></div>
+      <div class="mini-stat"><span>🎯 Efficiency</span><b class="green">100%</b></div>
+      <div class="mini-stat"><span>🗑️ Waste events</span><b class="green">0</b></div>
+      <div class="mini-stat"><span>💸 Cost</span><b class="green">$0.0655</b></div>
+      <div class="mini-stat"><span>⚡ Latency</span><b class="green">9,828 ms</b></div>
+    </article>
+  </div>
+
+  <div class="delta-banner">
+    <span class="delta-chip green">▼ 66.4% input tokens</span>
+    <span class="delta-chip green">▼ 100% wasted tokens (43,200 → 0)</span>
+    <span class="delta-chip green">▲ efficiency 33.6% → 100%</span>
+    <span class="delta-chip green">▼ 66.4% cost &amp; latency</span>
+  </div>
+
+  <div class="bar-compare">
+    <div class="bar-row">
+      <span class="bar-label red">❌ Naive</span>
+      <div class="bar-track"><div class="bar-fill red" style="width:100%"></div><span class="bar-val">65,040 tok</span></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label green">✅ Resilient</span>
+      <div class="bar-track"><div class="bar-fill green" style="width:33.6%"></div><span class="bar-val">21,840 tok</span></div>
+    </div>
+    <p class="bar-caption">Relative input-token consumption across the identical 12-task session.</p>
+  </div>
+
+  <div class="event-log">
+    <div class="log-row head"><span>#</span><span>Task</span><span>Path</span><span>❌ Naive</span><span>✅ Resilient</span></div>
+    <div class="log-row"><span>01</span><span>🛠️ Endpoint</span><span class="mono">api/invoices/</span><span class="tok">5,420</span><span class="tok">5,420</span></div>
+    <div class="log-row"><span>02</span><span>🐞 Bug fix</span><span class="mono">src/auth/login.ts</span><span class="tok waste">5,420</span><span class="tok lean">620</span></div>
+    <div class="log-row"><span>03</span><span>🔎 Review</span><span class="mono">src/utils/date.ts</span><span class="tok waste">5,420</span><span class="tok lean">620</span></div>
+    <div class="log-row"><span>04</span><span>📝 Docs</span><span class="mono">docs/getting-started.md</span><span class="tok waste">5,420</span><span class="tok lean">620</span></div>
+    <div class="log-row"><span>05</span><span>♻️ Refactor</span><span class="mono">src/db/pool.ts</span><span class="tok waste">5,420</span><span class="tok lean">620</span></div>
+    <div class="log-row"><span>06</span><span>🐞 Bug fix</span><span class="mono">src/api/middleware.ts</span><span class="tok waste">5,420</span><span class="tok lean">620</span></div>
+    <div class="log-row"><span>07</span><span>🛠️ Endpoint</span><span class="mono">api/webhooks/</span><span class="tok">5,420</span><span class="tok">5,420</span></div>
+    <div class="log-row"><span>08</span><span>🔎 Review</span><span class="mono">src/cli/args.ts</span><span class="tok waste">5,420</span><span class="tok lean">620</span></div>
+    <div class="log-row"><span>09</span><span>📝 Docs</span><span class="mono">README.md</span><span class="tok waste">5,420</span><span class="tok lean">620</span></div>
+    <div class="log-row"><span>10</span><span>♻️ Refactor</span><span class="mono">src/logger/index.ts</span><span class="tok waste">5,420</span><span class="tok lean">620</span></div>
+    <div class="log-row"><span>11</span><span>🐞 Bug fix</span><span class="mono">api/health.ts</span><span class="tok waste">5,420</span><span class="tok lean">620</span></div>
+    <div class="log-row"><span>12</span><span>🛠️ Endpoint</span><span class="mono">api/reports/</span><span class="tok">5,420</span><span class="tok">5,420</span></div>
+  </div>
+</div>

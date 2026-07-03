@@ -1,0 +1,45 @@
+<!-- htmx partial: ❌ NAIVE strategy scoreboard + event log (injected into #sim-stage) -->
+<div class="strategy-block naive" data-strategy="naive">
+  <h3 class="strategy-title">❌ Naive — everything flattened into root <code>CLAUDE.md</code></h3>
+  <p class="strategy-sub">Exemplars + API rules fire on <strong>every</strong> task regardless of path. No localization, no budget guard.</p>
+  <div class="metric-grid">
+    <article class="metric-card">
+      <header><span>💰</span> Total Input Tokens</header>
+      <div class="metric-value red" data-count="65040">0</div>
+      <div class="metric-sub">12 tasks · always-on exemplars</div>
+    </article>
+    <article class="metric-card">
+      <header><span>🎯</span> Context Efficiency</header>
+      <div class="metric-value amber" data-count="33.6" data-suffix="%">0</div>
+      <div class="metric-sub">relevant ÷ loaded</div>
+    </article>
+    <article class="metric-card">
+      <header><span>🗑️</span> Exemplar-Waste Events</header>
+      <div class="metric-value red" data-count="9">0</div>
+      <div class="metric-sub">exemplars loaded but unused</div>
+    </article>
+    <article class="metric-card">
+      <header><span>💸</span> Cost / Session</header>
+      <div class="metric-value red" data-prefix="$" data-count="0.1951" data-decimals="4">$0</div>
+      <div class="metric-sub">@ $3.00 / 1M input tok</div>
+    </article>
+  </div>
+
+  <h4 class="log-title">📜 Real-time Event Log</h4>
+  <div class="event-log">
+    <div class="log-row head"><span>#</span><span>Task</span><span>Path</span><span>Tokens</span><span>Wasted</span></div>
+    <div class="log-row"><span>01</span><span>🛠️ Endpoint</span><span class="mono">api/invoices/</span><span class="tok">5,420</span><span class="ok">0</span></div>
+    <div class="log-row"><span>02</span><span>🐞 Bug fix</span><span class="mono">src/auth/login.ts</span><span class="tok">5,420</span><span class="waste">⚠️ exemplars</span></div>
+    <div class="log-row"><span>03</span><span>🔎 Review</span><span class="mono">src/utils/date.ts</span><span class="tok">5,420</span><span class="waste">⚠️ exemplars</span></div>
+    <div class="log-row"><span>04</span><span>📝 Docs</span><span class="mono">docs/getting-started.md</span><span class="tok">5,420</span><span class="waste">⚠️ exemplars</span></div>
+    <div class="log-row"><span>05</span><span>♻️ Refactor</span><span class="mono">src/db/pool.ts</span><span class="tok">5,420</span><span class="waste">⚠️ exemplars</span></div>
+    <div class="log-row"><span>06</span><span>🐞 Bug fix</span><span class="mono">src/api/middleware.ts</span><span class="tok">5,420</span><span class="waste">⚠️ exemplars</span></div>
+    <div class="log-row"><span>07</span><span>🛠️ Endpoint</span><span class="mono">api/webhooks/</span><span class="tok">5,420</span><span class="ok">0</span></div>
+    <div class="log-row"><span>08</span><span>🔎 Review</span><span class="mono">src/cli/args.ts</span><span class="tok">5,420</span><span class="waste">⚠️ exemplars</span></div>
+    <div class="log-row"><span>09</span><span>📝 Docs</span><span class="mono">README.md</span><span class="tok">5,420</span><span class="waste">⚠️ exemplars</span></div>
+    <div class="log-row"><span>10</span><span>♻️ Refactor</span><span class="mono">src/logger/index.ts</span><span class="tok">5,420</span><span class="waste">⚠️ exemplars</span></div>
+    <div class="log-row"><span>11</span><span>🐞 Bug fix</span><span class="mono">api/health.ts</span><span class="tok">5,420</span><span class="waste">⚠️ exemplars</span></div>
+    <div class="log-row"><span>12</span><span>🛠️ Endpoint</span><span class="mono">api/reports/</span><span class="tok">5,420</span><span class="ok">0</span></div>
+  </div>
+  <p class="verdict bad">📉 9 of 12 tasks pay 4,800 tokens they never use. Total waste: <strong>43,200 tokens</strong>.</p>
+</div>

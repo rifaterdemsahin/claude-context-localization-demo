@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 760" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#0d1526"/></linearGradient>
+    <style>.cls{fill:#e5e7eb}.mut{fill:#94a3b8}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}</style>
+  </defs>
+  <rect width="1080" height="760" fill="url(#bg)"/>
+  <text x="540" y="42" text-anchor="middle" font-size="26" font-weight="700" class="cls">🔄 Runtime Sequence — how a task flows through each strategy</text>
+  <text x="540" y="68" text-anchor="middle" font-size="14" class="mut">Task #2: 🐞 bug-fix in src/auth/login.ts  (NOT an api/ path → exemplars are pure waste)</text>
+
+  <!-- lane headers -->
+  <g font-size="14" font-weight="700">
+    <text x="140" y="108" text-anchor="middle" fill="#fbbf24">Coordinator</text>
+    <text x="380" y="108" text-anchor="middle" fill="#f87171">❌ Naive Agent</text>
+    <text x="680" y="108" text-anchor="middle" fill="#34d399">✅ Resilient Agent</text>
+    <text x="960" y="108" text-anchor="middle" fill="#22d3ee">ContextLoader</text>
+  </g>
+  <!-- lifelines -->
+  <g stroke="#334155" stroke-dasharray="4 5">
+    <line x1="140" y1="120" x2="140" y2="700"/>
+    <line x1="380" y1="120" x2="380" y2="700"/>
+    <line x1="680" y1="120" x2="680" y2="700"/>
+    <line x1="960" y1="120" x2="960" y2="700"/>
+  </g>
+
+  <!-- NAIVE column -->
+  <g>
+    <text x="200" y="150" font-size="12" class="mut">① runTask(task)</text>
+    <line x1="140" y1="156" x2="375" y2="156" stroke="#f87171" stroke-width="2" marker-end="url(#ar1)"/>
+    <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f87171"/></marker></defs>
+    <text x="392" y="182" font-size="12" class="cls mono">resolveGlobalRules()</text>
+    <line x1="383" y1="188" x2="955" y2="188" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar1)"/>
+    <text x="600" y="180" font-size="11" class="mut">no path check</text>
+    <g><rect x="300" y="210" width="160" height="40" rx="8" fill="#2a1620" stroke="#f87171"/><text x="380" y="227" text-anchor="middle" font-size="11" fill="#fca5a5" class="mono">inject ROOT 620</text><text x="380" y="242" text-anchor="middle" font-size="11" fill="#fca5a5" class="mono">inject API 340</text></g>
+    <g><rect x="300" y="258" width="160" height="46" rx="8" fill="#2a1620" stroke="#f87171"/><text x="380" y="276" text-anchor="middle" font-size="11" fill="#fca5a5" class="mono">inject exemplars</text><text x="380" y="293" text-anchor="middle" font-size="11" fill="#fbbf24" class="mono">⚠ 4,460 WASTED</text></g>
+    <text x="200" y="332" font-size="12" class="cls mono">return 5,420 tok · eff 11%</text>
+    <line x1="375" y1="338" x2="145" y2="338" stroke="#f87171" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar1)"/>
+    <rect x="60" y="356" width="160" height="40" rx="8" fill="#3b0d12" stroke="#f87171"/>
+    <text x="140" y="374" text-anchor="middle" font-size="12" fill="#fca5a5" font-weight="700">❌ 4,460 tok wasted</text>
+    <text x="140" y="388" text-anchor="middle" font-size="10" class="mut">exemplars never used</text>
+  </g>
+
+  <!-- RESILIENT column -->
+  <g>
+    <text x="470" y="440" font-size="12" class="mut">② runTask(task)</text>
+    <line x1="140" y1="446" x2="675" y2="446" stroke="#34d399" stroke-width="2" marker-end="url(#ar2)"/>
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker></defs>
+    <text x="692" y="472" font-size="12" class="cls mono">resolveScopedRules(path)</text>
+    <line x1="683" y1="478" x2="955" y2="478" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar2)"/>
+    <text x="780" y="470" font-size="11" fill="#22d3ee">path = src/auth/**</text>
+    <g><rect x="600" y="500" width="160" height="34" rx="8" fill="#10241f" stroke="#34d399"/><text x="680" y="522" text-anchor="middle" font-size="11" fill="#86efac" class="mono">inject ROOT 620</text></g>
+    <g><rect x="600" y="542" width="160" height="46" rx="8" fill="#0a1a16" stroke="#34d399" stroke-dasharray="5 4"/><text x="680" y="560" text-anchor="middle" font-size="11" fill="#86efac" class="mono">api rule? path ∉ api/**</text><text x="680" y="577" text-anchor="middle" font-size="11" fill="#34d399" class="mono">✗ exemplars SKIPPED</text></g>
+    <rect x="600" y="600" width="160" height="34" rx="8" fill="#06281f" stroke="#34d399"/>
+    <text x="680" y="622" text-anchor="middle" font-size="11" fill="#34d399" class="mono">budget-guard ✓ clean</text>
+    <text x="470" y="660" font-size="12" class="cls mono">return 620 tok · eff 100%</text>
+    <line x1="675" y1="666" x2="145" y2="666" stroke="#34d399" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
+    <rect x="60" y="678" width="160" height="34" rx="8" fill="#06281f" stroke="#34d399"/>
+    <text x="140" y="700" text-anchor="middle" font-size="12" fill="#34d399" font-weight="700">✅ 0 wasted · 4,800 saved</text>
+  </g>
+
+  <text x="540" y="744" text-anchor="middle" font-size="12" class="mut">🎯 The loader answers one question differently per strategy: "does this path match </text>
+  <text x="858" y="744" font-size="12" fill="#22d3ee" class="mono">api/**</text>
+  <text x="892" y="744" font-size="12" class="mut">?" — and that single check is worth 66% of every token.</text>
+</svg>
